@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { useSettings, useItems, useEnquiry } from '../lib/content';
 import { Arrow, ease } from './ui';
+import Icon from '../lib/icons';
+import { WaIcon } from './Contact';
 
 export default function Navbar() {
   const s = useSettings();
@@ -10,6 +12,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   const [active, setActive] = useState('');
+  const waNum = (s('whatsapp_number') || '').replace(/\D/g, '');
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
 
@@ -79,10 +82,21 @@ export default function Navbar() {
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
               {s('nav_cta', 'Contact Us')} <Arrow />
             </motion.button>
-            <motion.div className="mm-contact" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
-              <a href={`tel:${s('contact_phone').replace(/\s/g, '')}`}>{s('contact_phone')}</a>
-              <a href={`mailto:${s('contact_email2')}`}>{s('contact_email2')}</a>
-            </motion.div>
+            <div className="mm-contact">
+              {[
+                s('contact_phone') && { key: 'call', href: `tel:${s('contact_phone').replace(/[^\d+]/g, '')}`, label: 'Call us', value: s('contact_phone'), icon: <Icon name="Phone" size={20} /> },
+                waNum && { key: 'wa', href: `https://wa.me/${waNum}`, label: 'WhatsApp', value: 'Chat with our team', icon: <WaIcon size={22} />, ext: true },
+                s('contact_email2') && { key: 'mail', href: `mailto:${s('contact_email2')}`, label: 'Email us', value: s('contact_email2'), icon: <Icon name="Mail" size={20} /> },
+              ].filter(Boolean).map((c, i) => (
+                <motion.a key={c.key} href={c.href} className={`mm-card mm-${c.key}`} onClick={() => setMenu(false)}
+                  {...(c.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 + i * 0.08, ease }}>
+                  <span className="mm-ic">{c.icon}</span>
+                  <span className="mm-txt"><small>{c.label}</small><b>{c.value}</b></span>
+                  <span className="mm-go"><Arrow /></span>
+                </motion.a>
+              ))}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

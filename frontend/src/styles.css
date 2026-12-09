@@ -114,7 +114,20 @@ address { font-style: normal; }
 .mobile-menu nav { display: flex; flex-direction: column; }
 .mobile-menu nav a { color: #fff; font-size: 26px; font-weight: 700; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.08); display: flex; align-items: baseline; gap: 14px; }
 .mobile-menu nav a em { font-style: normal; font-size: 13px; color: var(--sky-3); font-weight: 600; }
-.mm-contact { display: flex; flex-direction: column; gap: 8px; color: #94a3b8; }
+.mm-contact { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.mm-card { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.1); color: #fff; overflow: hidden; transition: border-color .3s, transform .3s, background .3s; }
+.mm-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgba(56,189,248,.18) 50%, transparent 70%); transform: translateX(-100%); transition: transform .7s; }
+.mm-card:hover, .mm-card:active { border-color: rgba(56,189,248,.55); transform: translateY(-2px); }
+.mm-card:hover::before, .mm-card:active::before { transform: translateX(100%); }
+.mm-ic { flex: 0 0 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--sky), var(--navy-2)); box-shadow: 0 8px 20px -8px rgba(14,165,233,.7); }
+.mm-wa .mm-ic { background: linear-gradient(135deg, #25d366, #128c7e); box-shadow: 0 8px 20px -8px rgba(37,211,102,.7); }
+.mm-mail .mm-ic { background: linear-gradient(135deg, #38bdf8, #6366f1); box-shadow: 0 8px 20px -8px rgba(99,102,241,.7); }
+.mm-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.mm-txt small { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--sky-3); font-weight: 600; }
+.mm-txt b { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mm-go { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: #fff; transition: background .3s, transform .3s; }
+.mm-go svg { width: 14px; height: 14px; }
+.mm-card:hover .mm-go { background: var(--sky); transform: rotate(-45deg); }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--nav-h) + 50px) 0 70px; overflow: hidden; background: #dbeafe; }
@@ -701,3 +714,6 @@ input, select, textarea { font-size: max(14px, calc(15 * var(--u))); padding: ca
 @media (prefers-reduced-motion: reduce) {
   .btn:hover::after, .fab-call:hover, .fab-wa:hover { animation: none; }
 }
+.mobile-menu > * { flex-shrink: 0; }
+.mm-mail .mm-txt b { white-space: normal; overflow-wrap: anywhere; font-size: 14px; line-height: 1.35; }
+@media (max-height: 760px) { .mobile-menu { padding-top: 96px; gap: 22px; } .mobile-menu nav a { font-size: 22px; padding: 11px 0; } }
