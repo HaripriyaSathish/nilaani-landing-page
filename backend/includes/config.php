@@ -17,6 +17,7 @@ define('ON_RENDER', getenv('RENDER') === 'true');
 define('DATABASE_URL', ON_RENDER ? (string)(getenv('DATABASE_URL') ?: '') : '');
 if (ON_RENDER && !preg_match('#^postgres(ql)?://#i', DATABASE_URL)) {
     http_response_code(500);
+    error_log('NEPL: DATABASE_URL (Neon connection string) is not set in the Render environment.');
     exit('DATABASE_URL (Neon connection string) is not set on Render.');
 }
 define('DB_DRIVER', ON_RENDER ? 'pgsql' : 'mysql');

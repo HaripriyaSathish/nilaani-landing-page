@@ -19,7 +19,7 @@ function pgsql_connect_pdo(string $url): PDO {
     if (!$u || empty($u['host'])) throw new RuntimeException('Invalid DATABASE_URL');
     parse_str($u['query'] ?? '', $q);
     $dsn = 'pgsql:host=' . $u['host'] . ';port=' . ($u['port'] ?? 5432) . ';dbname=' . ltrim($u['path'] ?? '/postgres', '/')
-         . ';sslmode=' . ($q['sslmode'] ?? 'require');
+         . ';sslmode=' . ($q['sslmode'] ?? 'require') . ';connect_timeout=10';
     // Neon: older libpq builds lack SNI, so pass the endpoint id explicitly (harmless on newer ones)
     if (str_contains($u['host'], '.neon.tech')) {
         $dsn .= ';options=endpoint=' . preg_replace('/-pooler$/', '', explode('.', $u['host'])[0]);
