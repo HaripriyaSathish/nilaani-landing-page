@@ -20,11 +20,18 @@ function pgsql_connect_pdo(string $url): PDO {
     parse_str($u['query'] ?? '', $q);
     $dsn = 'pgsql:host=' . $u['host'] . ';port=' . ($u['port'] ?? 5432) . ';dbname=' . ltrim($u['path'] ?? '/postgres', '/')
          . ';sslmode=' . ($q['sslmode'] ?? 'require') . ';connect_timeout=10';
-    // Neon: older libpq builds lack SNI, so pass the endpoint id explicitly (harmless on newer ones)
-    if (str_contains($u['host'], '.neon.tech')) {
-        $dsn .= ';options=endpoint=' . preg_replace('/-pooler$/', '', explode('.', $u['host'])[0]);
+    $user = urldecode($u['user'] ?? '');
+    $pass = urldecode($u['pass'] ?? '');
+    try {
+        // Normal path (Render, any modern libpq): Neon reads the endpoint from SNI.
+        return new PDO($dsn, $user, $pass, PDO_OPTIONS);
+    } catch (PDOException $e) {
+        // Old libpq without SNI (e.g. XAMPP on Windows): Neon asks for the endpoint id explicitly.
+        // Only then pass it - sending it together with SNI makes Neon reject the connection.
+        if (!str_contains($u['host'], '.neon.tech') || !str_contains($e->getMessage(), 'Endpoint ID is not specified')) throw $e;
+        $endpoint = preg_replace('/-pooler$/', '', explode('.', $u['host'])[0]);
+        return new PDO($dsn . ';options=endpoint=' . $endpoint, $user, $pass, PDO_OPTIONS);
     }
-    return new PDO($dsn, urldecode($u['user'] ?? ''), urldecode($u['pass'] ?? ''), PDO_OPTIONS);
 }
 
 function db(): PDO {
