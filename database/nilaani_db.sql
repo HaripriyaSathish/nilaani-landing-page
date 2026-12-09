@@ -64,7 +64,7 @@ CREATE TABLE enquiries (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Default admin:  admin / admin123  (change it from Admin > Change Password)
-INSERT INTO admins (username, password_hash) VALUES ('admin', '$2y$10$NLzyrVEgPxZCNp3KmauDBefwz5RNtlzajVmZS.YIHO8zuyFznrVzq');
+INSERT INTO admins (username, password_hash) VALUES ('admin', '$2y$10$q95.907s.oUznCIwCfNmpeDJVs7MkJFrtFbxJSzNeBAIZmBeiTnF6');
 
 INSERT INTO settings (skey, svalue) VALUES
 ('site_name', 'NILAANI ENGINEERS PVT LTD'),
@@ -174,7 +174,7 @@ INSERT INTO settings (skey, svalue) VALUES
 ('seo_keywords', 'electrical contractor Chennai, solar EPC company, substation works, HT LT electrical works, rooftop solar, solar power plant, MEP contractors, electrical maintenance AMC, Coimbatore'),
 ('seo_canonical', 'https://nilaaniengineers.com/'),
 ('seo_og_image', '/media/hero.webp'),
-('whatsapp_number', '918438887771'),
+('whatsapp_number', '919025574617'),
 ('call_number', '+918438887771'),
 ('call_float', '1'),
 ('whatsapp_float', '1'),
@@ -182,7 +182,7 @@ INSERT INTO settings (skey, svalue) VALUES
 ('whatsapp_api_enabled', '0'),
 ('whatsapp_api_token', ''),
 ('whatsapp_phone_id', ''),
-('whatsapp_notify_to', '918438887771'),
+('whatsapp_notify_to', '919025574617'),
 ('smtp_host', 'smtp.gmail.com'),
 ('smtp_port', '587'),
 ('smtp_secure', 'tls'),

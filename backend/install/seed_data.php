@@ -145,7 +145,7 @@ $settings = [
   'seo_og_image'     => '/media/hero.webp',
 
   // ---------- WhatsApp ----------
-  'whatsapp_number'      => '918438887771',
+  'whatsapp_number'      => '919025574617',
   'call_number'          => '+918438887771',
   'call_float'           => '1',
   'whatsapp_float'       => '1',
@@ -153,7 +153,7 @@ $settings = [
   'whatsapp_api_enabled' => '0',
   'whatsapp_api_token'   => '',
   'whatsapp_phone_id'    => '',
-  'whatsapp_notify_to'   => '918438887771',
+  'whatsapp_notify_to'   => '919025574617',
 
   // ---------- SMTP ----------
   'smtp_host'        => 'smtp.gmail.com',
