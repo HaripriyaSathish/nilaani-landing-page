@@ -110,7 +110,7 @@ file_put_contents("$root/frontend/src/data/defaults.json",
     json_encode(['settings' => $public, 'items' => $json_items], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 
 // Custom design icons -> frontend + admin
-$icons = require __DIR__ . '/custom_icons.php';
+$icons = require dirname(__DIR__) . '/includes/custom_icons.php';
 file_put_contents("$root/frontend/src/data/customIcons.json", json_encode($icons, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 @mkdir("$root/backend/admin/assets", 0777, true);
 file_put_contents("$root/backend/admin/assets/custom-icons.js", 'window.NEPL_ICONS = ' . json_encode($icons, JSON_UNESCAPED_SLASHES) . ";\n");
