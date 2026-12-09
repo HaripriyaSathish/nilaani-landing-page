@@ -259,8 +259,8 @@ $items = [
   'nav' => [
     ['title' => 'About Us',                'link' => '#about'],
     ['title' => 'Services',                'link' => '#services'],
-    ['title' => 'Testing & Commissioning', 'link' => '#process'],
     ['title' => 'Projects',                'link' => '#projects'],
+    ['title' => 'Testing & Commissioning', 'link' => '#process'],
     ['title' => 'Enquiry',                 'link' => '#contact'],
   ],
   // Bottom links: when "description" has text, the link opens a popup with that content.

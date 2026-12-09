@@ -64,7 +64,7 @@ CREATE TABLE enquiries (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Default admin:  admin / admin123  (change it from Admin > Change Password)
-INSERT INTO admins (username, password_hash) VALUES ('admin', '$2y$10$q95.907s.oUznCIwCfNmpeDJVs7MkJFrtFbxJSzNeBAIZmBeiTnF6');
+INSERT INTO admins (username, password_hash) VALUES ('admin', '$2y$10$FPZfTWW9ZUgd/VajS0wLcO9khEL2bgjqOAhWw0f5zulRyAqLlXigu');
 
 INSERT INTO settings (skey, svalue) VALUES
 ('site_name', 'NILAANI ENGINEERS PVT LTD'),
@@ -257,8 +257,8 @@ INSERT INTO section_items (section, title, subtitle, description, icon, image, i
 ('certifications', 'CPRI Type Tested Standards', '', '', 'NeplBoltOutline', '', '', '', 4),
 ('nav', 'About Us', '', '', '', '', '', '#about', 1),
 ('nav', 'Services', '', '', '', '', '', '#services', 2),
-('nav', 'Testing & Commissioning', '', '', '', '', '', '#process', 3),
-('nav', 'Projects', '', '', '', '', '', '#projects', 4),
+('nav', 'Projects', '', '', '', '', '', '#projects', 3),
+('nav', 'Testing & Commissioning', '', '', '', '', '', '#process', 4),
 ('nav', 'Enquiry', '', '', '', '', '', '#contact', 5),
 ('footer_links', 'NERC Compliance', '', 'NEPL designs, installs, tests and commissions substations, switchgear and solar power plants to the reliability and protection practices expected by utilities and grid operators.\n\n## Standards we work to\n- Central Electricity Authority (CEA) Regulations, including Measures relating to Safety and Electric Supply, and Technical Standards for Connectivity to the Grid\n- Indian Electricity Rules and the relevant IS / IEC standards for switchgear, transformers, cables and earthing\n- Practices aligned with NERC reliability standards (for example protection system coordination, maintenance and testing, and disturbance monitoring) on projects for international clients or EPC partners that require them\n- State transmission utility (TANTRANSCO / TANGEDCO) and DISCOM interconnection requirements for solar power evacuation\n\n## How we support compliance\n- Relay coordination and protection setting studies, with documented settings\n- Pre-commissioning and commissioning test records for every bay and panel\n- Periodic maintenance and testing under AMC, with reports for audits\n- Single line diagrams, as-built drawings and handover documentation\n\nNEPL is not registered with NERC (North America). References to NERC describe engineering practices adopted where a client specification requires them.', '', '', '', '#nerc-compliance', 1),
 ('footer_links', 'Security Protocol', '', 'Safety and security are built into every NEPL project, on site and online.\n\n## Site safety protocol\n- Permit-to-work system and Lock-Out / Tag-Out (LOTO) before any work on HT/LT equipment\n- Arc flash risk assessment, with PPE matched to the incident energy category\n- Supervision by licensed electrical supervisors and CEIG-approved procedures\n- Toolbox talks, safety induction and emergency response plans for every site\n- Use of tested and calibrated tools, insulated equipment and earthing kits\n\n## Information & data security\n- Drawings, SLDs and client data are shared only with project team members who need them\n- Enquiries submitted on this website are stored securely and used only to respond to you\n- We never sell or share your personal details with third parties for marketing\n- The website admin area is protected by encrypted passwords, session time-outs and access controls\n\nTo report a safety or security concern, email admin@nilaaniengineers.com.', '', '', '', '#security-protocol', 2),

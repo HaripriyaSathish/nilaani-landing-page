@@ -773,16 +773,6 @@
             },
             {
                 "id": 64,
-                "title": "Testing & Commissioning",
-                "subtitle": "",
-                "description": "",
-                "icon": "",
-                "image": "",
-                "image_alt": "",
-                "link": "#process"
-            },
-            {
-                "id": 65,
                 "title": "Projects",
                 "subtitle": "",
                 "description": "",
@@ -790,6 +780,16 @@
                 "image": "",
                 "image_alt": "",
                 "link": "#projects"
+            },
+            {
+                "id": 65,
+                "title": "Testing & Commissioning",
+                "subtitle": "",
+                "description": "",
+                "icon": "",
+                "image": "",
+                "image_alt": "",
+                "link": "#process"
             },
             {
                 "id": 66,
