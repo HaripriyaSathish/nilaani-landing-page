@@ -5,7 +5,9 @@ import Icon from '../lib/icons';
 import { Reveal, Rich, SectionHead, stagger, fadeUp, ease } from './ui';
 
 // Frame shape traced from the Figma design (0..1 box): slanted top edge, large top-right curve
-const ABOUT_SHAPE = 'M0,0.1 Q0,0.004 0.085,0.006 L0.64,0.1 C0.86,0.14 0.985,0.3 0.995,0.56 L1,0.8 Q1,0.995 0.86,0.995 L0.075,0.995 Q0,0.995 0,0.9 Z';
+// Figma frame: straight left side, top edge sloping down to the right, one large rounded
+// top-right corner, straight vertical right side, small rounded bottom corners.
+const ABOUT_SHAPE = 'M0,0.065 Q0,0.004 0.05,0.009 L0.79,0.138 C0.93,0.162 1,0.235 1,0.38 L1,0.935 Q1,1 0.945,1 L0.055,1 Q0,1 0,0.935 Z';
 
 export default function About() {
   const s = useSettings();
