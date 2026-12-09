@@ -8,8 +8,10 @@ $pdo = db();
 $stat = fn($sql) => (int)$pdo->query($sql)->fetchColumn();
 $total = $stat('SELECT COUNT(*) FROM enquiries');
 $new = $stat("SELECT COUNT(*) FROM enquiries WHERE status='new'");
-$today = $stat('SELECT COUNT(*) FROM enquiries WHERE DATE(created_at)=CURDATE()');
-$month = $stat("SELECT COUNT(*) FROM enquiries WHERE created_at >= DATE_FORMAT(CURDATE(),'%Y-%m-01')");
+// CURRENT_DATE works in both MySQL and PostgreSQL; month start is computed in PHP (same Asia/Kolkata time zone)
+$today = $stat('SELECT COUNT(*) FROM enquiries WHERE DATE(created_at) = CURRENT_DATE');
+$st = $pdo->prepare('SELECT COUNT(*) FROM enquiries WHERE created_at >= ?'); $st->execute([date('Y-m-01 00:00:00')]);
+$month = (int)$st->fetchColumn();
 
 $days = [];
 for ($i = 13; $i >= 0; $i--) $days[date('Y-m-d', strtotime("-$i day"))] = 0;
