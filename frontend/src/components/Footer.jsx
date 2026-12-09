@@ -63,6 +63,15 @@ export default function Footer() {
 }
 
 /** Floating WhatsApp + Call buttons (right side) and back-to-top */
+/** Digits in international format; Indian numbers without country code get 91 (same rule as the PHP API). */
+function waNumber(n = '') {
+  let d = n.replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.length === 11 && d[0] === '0') d = d.slice(1);
+  if (d.length === 10 && /^[6-9]/.test(d)) d = '91' + d;
+  return d;
+}
+
 export function FloatingActions() {
   const s = useSettings();
   const [show, setShow] = useState(false);
@@ -73,7 +82,7 @@ export function FloatingActions() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => { clearTimeout(t); window.removeEventListener('scroll', onScroll); };
   }, []);
-  const wa = s('whatsapp_number').replace(/\D/g, '');
+  const wa = waNumber(s('whatsapp_number'));
   const call = s('call_number') || s('contact_phone');
   const waText = encodeURIComponent('Hello Nilaani Engineers, I would like to discuss a project.');
   return (

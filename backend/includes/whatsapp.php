@@ -5,8 +5,19 @@
  *  2. wa_api_notify() -> optional automatic notification via the official WhatsApp Cloud API (Meta)
  */
 
+/** Digits only, in international format. Indian numbers without a country code get 91. */
 function wa_clean_number(string $n): string {
-    return preg_replace('/\D+/', '', $n);
+    $d = preg_replace('/\D+/', '', $n);
+    if (str_starts_with($d, '00')) $d = substr($d, 2);                       // 0091...
+    if (strlen($d) === 11 && $d[0] === '0') $d = substr($d, 1);              // 08438887771
+    if (strlen($d) === 10 && preg_match('/^[6-9]/', $d)) $d = '91' . $d;     // 8438887771
+    return $d;
+}
+
+/** True when the number looks like a valid international mobile number (10-15 digits). */
+function wa_number_ok(string $n): bool {
+    $d = wa_clean_number($n);
+    return (bool)preg_match('/^[1-9]\d{9,14}$/', $d) && (!str_starts_with($d, '91') || preg_match('/^91[6-9]\d{9}$/', $d));
 }
 
 function wa_link(string $number, string $text): string {

@@ -6,15 +6,25 @@ require_login();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
-    foreach (['whatsapp_number', 'call_number', 'whatsapp_phone_id', 'whatsapp_notify_to'] as $k) save_setting($k, trim($_POST[$k] ?? ''));
+    $bad = [];
+    foreach (['whatsapp_number' => 'WhatsApp number', 'whatsapp_notify_to' => 'Alert number'] as $k => $label) {
+        $v = trim($_POST[$k] ?? '');
+        if ($v !== '' && !wa_number_ok($v)) $bad[] = $label;
+        save_setting($k, $v === '' ? '' : wa_clean_number($v));
+    }
+    $call = trim($_POST['call_number'] ?? '');
+    save_setting('call_number', $call === '' ? '' : '+' . wa_clean_number($call));
+    save_setting('whatsapp_phone_id', trim($_POST['whatsapp_phone_id'] ?? ''));
     if (($_POST['whatsapp_api_token'] ?? '') !== '') save_setting('whatsapp_api_token', trim($_POST['whatsapp_api_token']));
     foreach (['whatsapp_float', 'call_float', 'whatsapp_redirect', 'whatsapp_api_enabled'] as $k) save_setting($k, isset($_POST[$k]) ? '1' : '0');
     settings(true);
     if (($_POST['action'] ?? '') === 'test') {
         [$ok, $info] = wa_api_notify("✅ Test message from the NEPL website admin panel.");
         flash($ok ? 'Settings saved and WhatsApp test message sent successfully.' : 'Settings saved, but the WhatsApp test failed: ' . $info, $ok ? 'success' : 'error');
+    } elseif ($bad) {
+        flash(implode(' and ', $bad) . ' does not look like a valid mobile number. Use the full number with country code, e.g. 919025574617.', 'error');
     } else {
-        flash('WhatsApp settings changed successfully.');
+        flash('WhatsApp settings changed successfully. Tip: open your website and tap the WhatsApp button to confirm the number is on WhatsApp.');
     }
     redirect('whatsapp.php');
 }
@@ -31,7 +41,7 @@ $sw = fn($k, $title, $sub) => '<label class="field full toggle-row"><span class=
     <button class="btn btn-primary" name="action" value="save"><i data-lucide="save"></i> Save</button>
   </div>
   <div class="grid-fields">
-    <div class="field"><label>WhatsApp number (with country code)</label><input class="input" name="whatsapp_number" value="<?= e($s['whatsapp_number'] ?? '') ?>" placeholder="918438887771"></div>
+    <div class="field"><label>WhatsApp number (with country code)</label><input class="input" name="whatsapp_number" value="<?= e($s['whatsapp_number'] ?? '') ?>" placeholder="919025574617"><small class="help">Must be a number that has a WhatsApp account. Country code first, e.g. 919025574617 (91 is added automatically for 10-digit Indian numbers).</small></div>
     <div class="field"><label>Call number</label><input class="input" name="call_number" value="<?= e($s['call_number'] ?? '') ?>" placeholder="+918438887771"></div>
     <?= $sw('whatsapp_float', 'Show floating WhatsApp button', 'Green button on the right side of the website.') ?>
     <?= $sw('call_float', 'Show floating Call button', 'Tap-to-call button on the right side of the website.') ?>
