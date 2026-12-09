@@ -1,0 +1,13 @@
+# Render Blueprint: one web service for the website, API and admin panel.
+# Render dashboard -> New -> Blueprint -> pick this repository.
+services:
+  - type: web
+    name: nilaani-engineers
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    healthCheckPath: /api/content.php
+    envVars:
+      - key: DATABASE_URL      # Neon connection string, entered in the Render dashboard (kept secret)
+        sync: false

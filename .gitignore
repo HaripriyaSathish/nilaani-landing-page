@@ -1,0 +1,7 @@
+node_modules/
+frontend/dist/
+.env
+*.log
+.claude/settings.local.json
+.claude/
+.qodo/

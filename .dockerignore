@@ -1,0 +1,8 @@
+.git
+.claude
+.qodo
+**/node_modules
+frontend/dist
+database
+backend/install
+*.log
