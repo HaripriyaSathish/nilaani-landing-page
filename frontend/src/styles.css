@@ -137,8 +137,6 @@ address { font-style: normal; }
 .stat:hover .stat-ic { transform: rotate(-12deg) scale(1.08); background: var(--sky); color: #fff; }
 .stat-tx strong { display: block; font-size: 20px; color: var(--heading); font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .stat-tx small { display: block; font-size: 14px; color: var(--sub); line-height: 1.35; max-width: 120px; }
-.scroll-cue { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 3; width: 28px; height: 46px; border: 2px solid rgba(7,24,48,.35); border-radius: 20px; }
-.scroll-cue span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--navy); animation: cue 1.8s infinite; }
 
 /* ---------- About ---------- */
 .about { background: linear-gradient(90deg, #bfe3f7 0%, #e3f3fc 45%, #f4fbff 100%); }
@@ -440,7 +438,6 @@ textarea { resize: vertical; min-height: 110px; }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes sweep { 0% { transform: translateX(-120%); } 60%, 100% { transform: translateX(120%); } }
-@keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(16px); } }
 @keyframes ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.7); opacity: 0; } }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(14,165,233,.5); } 100% { box-shadow: 0 0 0 14px rgba(14,165,233,0); } }
 @keyframes drawc { to { stroke-dashoffset: 0; } }
@@ -590,7 +587,6 @@ input, select, textarea { font-size: max(14px, calc(15 * var(--u))); padding: ca
   .stat-ic { width: 42px; height: 42px; }
   .stat-tx strong { font-size: 17px; }
   .stat-tx small { font-size: 12.5px; }
-  .scroll-cue { display: none; }
   .value-cards { grid-template-columns: 1fr; }
   .services-grid, .solar-grid, .projects-grid, .ind-grid, .ladder, .steps { grid-template-columns: 1fr; }
   .service-card { min-height: 0; padding: 32px 24px; }
@@ -675,4 +671,33 @@ input, select, textarea { font-size: max(14px, calc(15 * var(--u))); padding: ca
 @media (min-width: 1025px) and (max-width: 1440px) {
   .v-tile { padding-left: 14px; padding-right: 14px; }
   .v-tile .v-num { font-size: clamp(22px, 2.1vw, 32px); }
+}
+
+/* ===== Button hover: animated gradient in the floating call button's colours ===== */
+@keyframes btnFlow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+.btn::after {
+  content: ''; position: absolute; inset: 0; z-index: -2; border-radius: inherit;
+  background: linear-gradient(120deg, var(--sky) 0%, var(--navy-2) 35%, var(--sky-2) 65%, var(--sky) 100%);
+  background-size: 200% 100%; opacity: 0; transition: opacity .45s var(--ease);
+}
+.btn:hover::after, .btn:focus-visible::after { opacity: 1; animation: btnFlow 2.4s linear infinite; }
+.btn:hover, .btn:focus-visible { color: #fff; transform: translateY(-2px); box-shadow: 0 16px 36px rgba(2,132,199,.35); border-color: transparent; }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn:disabled:hover { transform: none; }
+/* WhatsApp buttons keep WhatsApp greens */
+.btn-wa::after { background-image: linear-gradient(120deg, #25d366 0%, #128c7e 35%, #1ebe5d 65%, #25d366 100%); }
+.btn-wa:hover { box-shadow: 0 16px 36px rgba(37,211,102,.4); }
+
+/* Floating buttons: same flowing gradient on hover */
+.fab-call, .fab-wa { background-size: 200% 200%; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.fab-call { background-image: linear-gradient(135deg, var(--sky) 0%, var(--navy-2) 50%, var(--sky-2) 100%); }
+.fab-wa { background-image: linear-gradient(135deg, #25d366 0%, #128c7e 50%, #25d366 100%); }
+.fab-call:hover, .fab-wa:hover { animation: btnFlow 2.4s linear infinite; transform: translateY(-3px) scale(1.06); }
+.fab-call:hover { box-shadow: 0 16px 36px rgba(2,132,199,.45); }
+.fab-wa:hover { box-shadow: 0 16px 36px rgba(37,211,102,.45); }
+.fab-top { transition: transform .35s var(--ease), background .3s, color .3s; }
+.fab-top:hover { background: linear-gradient(135deg, var(--sky), var(--navy-2)); color: #fff; border-color: transparent; transform: translateY(-3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover::after, .fab-call:hover, .fab-wa:hover { animation: none; }
 }

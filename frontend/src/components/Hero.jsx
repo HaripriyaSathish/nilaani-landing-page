@@ -74,10 +74,6 @@ export default function Hero() {
           </motion.div>
         )}
       </motion.div>
-
-      <motion.a href="#about" className="scroll-cue" aria-label="Scroll down" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.4 }}>
-        <span />
-      </motion.a>
     </section>
   );
 }
