@@ -1,6 +1,7 @@
 # ---------- Nilaani Engineers – Apache config (live server) ----------
 Options -Indexes
-DirectoryIndex index.html index.php
+# index.php sends index.html with the SEO tags and noscript text added (includes/seo/)
+DirectoryIndex index.php index.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -11,6 +12,9 @@ DirectoryIndex index.html index.php
   # Private folders
   RewriteRule ^(includes|install)(/|$) - [F,L]
 
+  # The page always goes through index.php (adds the SEO tags)
+  RewriteRule ^index\.html$ index.php [L]
+
   # Real files / folders (api, admin, media, assets) are served directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
@@ -20,7 +24,7 @@ DirectoryIndex index.html index.php
   RewriteRule ^media/(.+)$ api/media.php?f=$1 [L,QSA]
 
   # Everything else -> React app
-  RewriteRule ^ index.html [L]
+  RewriteRule ^ index.php [L]
 </IfModule>
 
 <IfModule mod_deflate.c>

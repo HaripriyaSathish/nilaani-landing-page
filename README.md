@@ -32,12 +32,18 @@ node -v
 
 ## 2. Create the database (one time)
 
-**Option A — MySQL Workbench:** open `database/nilaani_db.sql` → click ⚡ *Execute*. It creates the `nilaani_db` database with all tables and default content.
+The SQL file creates the tables and default content inside the database you select. It does not create the database itself (shared hosting such as Hostinger does not allow that), so create it first.
+
+**Option A — MySQL Workbench:** run `CREATE DATABASE nilaani_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`, double-click `nilaani_db` in the schema list to select it, then open `database/nilaani_db.sql` → click ⚡ *Execute*.
 
 **Option B — terminal** (run from the project root):
 
 ```powershell
-Get-Content database\nilaani_db.sql -Raw | mysql --default-character-set=utf8mb4 -u root -p
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS nilaani_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+```
+
+```powershell
+Get-Content database\nilaani_db.sql -Raw | mysql --default-character-set=utf8mb4 -u root -p nilaani_db
 ```
 
 Enter `Root123$` when asked.
@@ -128,26 +134,34 @@ npm run build
 
 This creates `frontend/dist/`.
 
-### Upload to hosting (cPanel / Apache)
+> The website has **no built-in copy of the content**. All text and images come from the database through `/api/content.php`. If the database can't be reached, the site shows "Website content is unavailable right now" with a *Try again* button.
 
-Into `public_html/` upload:
+### Upload to hosting (Hostinger / cPanel / Apache)
+
+`public_html/` must contain:
 
 ```
 public_html/
 ├── index.html, assets/, robots.txt, sitemap.xml, .htaccess   ← contents of frontend/dist/
+├── index.php   ← backend/index.php (sends index.html with the SEO block added)
 ├── api/        ← backend/api
 ├── admin/      ← backend/admin
-├── includes/   ← backend/includes
-├── install/    ← backend/install (optional, protected by .htaccess)
-└── media/      ← backend/media
+├── includes/   ← backend/includes  (+ your config.local.php)
+└── media/      ← backend/media     (all images)
 ```
 
-Then:
+`index.html` is kept minimal. The SEO tags, Google business data (`ld+json`) and no-JavaScript text are templates in `includes/seo/head.html` and `includes/seo/noscript.html`. `index.php` fills them from the admin panel each time the page is served: *SEO Settings* (title, description, keywords, canonical URL, share image), *Contact & Form* (phones, email, address), *Footer* (offices, region) and the *Services* list. Change those in admin and Google and WhatsApp/Facebook link previews follow. If the database is down, the page is sent with status 503 so search engines retry later.
 
-1. Create a MySQL database + user in cPanel and import `database/nilaani_db.sql` with phpMyAdmin.
-2. Edit `includes/config.php` → `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, and add your domain to `ALLOWED_ORIGINS`.
-3. Make sure `media/` is writable (755).
-4. Open `https://your-domain/admin/`, log in and **change the admin password**.
+> `.htaccess` files start with a dot and are easy to miss when uploading. Without the one in `public_html/`, `/admin` links and images can fail.
+
+Then, on Hostinger:
+
+1. **hPanel → Databases → MySQL Databases:** create a database and user. Note the full names (e.g. `u123456789_nilaani`) and the password.
+2. **phpMyAdmin:** click that database on the left, then **Import** → `database/nilaani_db.sql`.
+3. **File Manager:** upload everything into `public_html/` (upload a zip and choose *Extract* to keep the `.htaccess` files).
+4. In `public_html/includes/`, copy `config.local.example.php` to **`config.local.php`** and fill in `DB_HOST` (`localhost`), `DB_NAME`, `DB_USER` and `DB_PASS`. This file is never overwritten when you upload a new version.
+5. Make sure `media/` is writable (755).
+6. Open `https://your-domain/api/content.php`. It should show JSON, not an error. Then open `https://your-domain/admin/`, log in and **change the admin password**.
 
 To test the production build locally, run only the PHP server — it serves `frontend/dist` automatically:
 
@@ -248,7 +262,7 @@ git push -u origin main
 
 ## 9. Resetting the default content (developers)
 
-All default content is in `backend/install/seed_data.php`. After editing it, regenerate the SQL and the frontend fallback JSON:
+All default content is in `backend/install/seed_data.php`. After editing it, regenerate the SQL file:
 
 ```powershell
 php backend/install/build.php
@@ -264,7 +278,7 @@ Then re-import `database/nilaani_db.sql` (this **replaces** all content and enqu
 backend/
   admin/       admin panel (PHP pages, assets/admin.css, assets/admin.js)
   api/         content.php (site content JSON), enquiry.php (form submit)
-  includes/    config.php, db.php, mailer.php, whatsapp.php, api.php
+  includes/    config.php (+ config.local.php on the server), db.php, mailer.php, whatsapp.php, api.php
   install/     seed_data.php, build.php, custom_icons.php
   media/       all images (uploads go here)
   router.php   router for the PHP built-in server
@@ -275,7 +289,7 @@ frontend/
   src/
     components/  Navbar, Hero, About, Services, Works, Contact, Footer, ui
     lib/         content.jsx (data provider), api.js, icons.jsx
-    data/        defaults.json (offline fallback content)
+    data/        customIcons.json
     styles.css
   vite.config.js
 ```
@@ -286,9 +300,10 @@ frontend/
 
 | Problem | Fix |
 |---------|-----|
-| Website shows content but admin changes don't appear | PHP server (Terminal 1) isn't running, or the DB wasn't imported. |
+| "Website content is unavailable right now" | The site can't reach the database. Open `/api/content.php`: locally, start the PHP server and import the DB; on Hostinger, check `includes/config.local.php`. |
+| `#1044 Access denied` when importing in phpMyAdmin | Select your database on the left first, then Import. |
 | `could not find driver` | Enable `extension=pdo_mysql` in `php.ini`. |
-| `Access denied for user 'root'` | Check the password in `backend/includes/config.php`. |
+| `Access denied for user ...` | Locally: check `backend/includes/config.php`. On Hostinger: check `includes/config.local.php`. |
 | Strange characters (`Ã¢â‚¬`) | Re-import with `--default-character-set=utf8mb4`. |
 | Enquiry emails not arriving | Fill SMTP password in admin and use *Send test email*. |
 | Port 5173 / 8000 in use | Close the other process, or run `npm run dev -- --port 5174`. |

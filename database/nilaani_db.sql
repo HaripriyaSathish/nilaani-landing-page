@@ -1,11 +1,10 @@
 -- =========================================================
 --  Nilaani Engineers Pvt Ltd - website database
---  Import with MySQL Workbench: File > Run SQL Script...
---  (or)  mysql -u root -p < database/nilaani_db.sql
+--  Create/select the database first, then import this file into it:
+--    Hostinger / cPanel: phpMyAdmin > choose your database > Import
+--    Local MySQL:        mysql -u root -p nilaani_db < database/nilaani_db.sql
 -- =========================================================
 SET NAMES utf8mb4;
-CREATE DATABASE IF NOT EXISTS nilaani_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE nilaani_db;
 
 DROP TABLE IF EXISTS enquiries;
 DROP TABLE IF EXISTS section_items;

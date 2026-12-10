@@ -1,13 +1,24 @@
 <?php
 /**
  * Database + app configuration.
- * On the live server, edit these values (or set environment variables).
+ *
+ * Live server (Hostinger / cPanel): put the database login in includes/config.local.php
+ * (copy config.local.example.php). That file is never overwritten by a new upload.
+ * Order: config.local.php > environment variables > local defaults below.
  */
-define('DB_HOST', getenv('NEPL_DB_HOST') ?: '127.0.0.1');
-define('DB_PORT', getenv('NEPL_DB_PORT') ?: '3306');
-define('DB_NAME', getenv('NEPL_DB_NAME') ?: 'nilaani_db');
-define('DB_USER', getenv('NEPL_DB_USER') ?: 'root');
-define('DB_PASS', getenv('NEPL_DB_PASS') !== false ? getenv('NEPL_DB_PASS') : 'Root123$');
+$NEPL_LOCAL = is_file(__DIR__ . '/config.local.php') ? (array)(require __DIR__ . '/config.local.php') : [];
+
+function nepl_cfg(array $local, string $key, string $default): string {
+    if (array_key_exists($key, $local)) return (string)$local[$key];
+    $env = getenv('NEPL_' . $key);
+    return $env !== false ? $env : $default;
+}
+
+define('DB_HOST', nepl_cfg($NEPL_LOCAL, 'DB_HOST', '127.0.0.1'));
+define('DB_PORT', nepl_cfg($NEPL_LOCAL, 'DB_PORT', '3306'));
+define('DB_NAME', nepl_cfg($NEPL_LOCAL, 'DB_NAME', 'nilaani_db'));
+define('DB_USER', nepl_cfg($NEPL_LOCAL, 'DB_USER', 'root'));
+define('DB_PASS', nepl_cfg($NEPL_LOCAL, 'DB_PASS', 'Root123$'));
 
 // Which database?
 //   - Local machine  -> always MySQL (settings above), images in backend/media/.

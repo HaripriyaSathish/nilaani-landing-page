@@ -43,9 +43,8 @@ if (is_file($dist . $path) && $path !== '/') {
     exit;
 }
 if (is_file($dist . '/index.html')) {
-    header('Content-Type: text/html; charset=utf-8');
-    readfile($dist . '/index.html');
-    exit;
+    require __DIR__ . '/includes/page.php';   // adds the SEO tags + noscript text
+    render_page($dist . '/index.html');
 }
 header('Content-Type: text/html; charset=utf-8');
 echo '<p style="font-family:sans-serif">Backend is running. Open the website at <a href="http://localhost:5173">http://localhost:5173</a> and the admin at <a href="/admin/">/admin/</a>.</p>';

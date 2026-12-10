@@ -1,25 +1,31 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import defaults from '../data/defaults.json';
 
 const ContentCtx = createContext(null);
+const EMPTY = { settings: {}, items: {} };
 
-/** Loads all website content from the PHP API; falls back to bundled defaults. */
+/** Loads all website content from the PHP API (database). There is no bundled fallback copy. */
 export function ContentProvider({ children }) {
-  const [data, setData] = useState(defaults);
-  const [loaded, setLoaded] = useState(false);
+  const [data, setData] = useState(EMPTY);
+  const [status, setStatus] = useState('loading'); // loading | ready | error
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let alive = true;
-    fetch('/api/content.php', { headers: { Accept: 'application/json' } })
-      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+    setStatus('loading');
+    fetch('/api/content.php', { headers: { Accept: 'application/json' }, cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
       .then(json => {
-        if (!alive || !json.settings) return;
-        setData({ settings: { ...defaults.settings, ...json.settings }, items: json.items || {} });
+        if (!alive) return;
+        if (!json || !json.settings) throw new Error('Invalid content response');
+        setData({ settings: json.settings, items: json.items || {} });
+        setStatus('ready');
       })
-      .catch(() => { /* keep defaults */ })
-      .finally(() => alive && setLoaded(true));
+      .catch(err => {
+        console.error('Website content could not be loaded from /api/content.php:', err);
+        if (alive) setStatus('error');
+      });
     return () => { alive = false; };
-  }, []);
+  }, [attempt]);
 
   // Keep SEO tags in sync with admin settings
   useEffect(() => {
@@ -44,7 +50,24 @@ export function ContentProvider({ children }) {
     } else if (tag) tag.remove();
   }, [data]);
 
-  return <ContentCtx.Provider value={{ ...data, loaded }}>{children}</ContentCtx.Provider>;
+  if (status === 'loading') {
+    return (
+      <div className="content-state" role="status" aria-live="polite">
+        <div className="pl-bar"><i className="pl-indeterminate" /></div>
+        <small>Loading…</small>
+      </div>
+    );
+  }
+  if (status === 'error') {
+    return (
+      <div className="content-state" role="alert">
+        <strong>Website content is unavailable right now.</strong>
+        <p>Please try again in a moment.</p>
+        <button type="button" className="btn btn-primary" onClick={() => setAttempt(a => a + 1)}>Try again</button>
+      </div>
+    );
+  }
+  return <ContentCtx.Provider value={{ ...data, loaded: true }}>{children}</ContentCtx.Provider>;
 }
 
 export function useContent() {

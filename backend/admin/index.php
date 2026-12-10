@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['login_attempts'][] = time();
             $error = 'Invalid username or password';
         } catch (Throwable $ex) {
-            $error = 'Database connection failed. Check backend/includes/config.php';
+            $error = 'Database connection failed. Check includes/config.local.php (or config.php)';
         }
     }
 }

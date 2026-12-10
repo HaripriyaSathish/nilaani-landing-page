@@ -1,7 +1,7 @@
 <?php
 /**
- * Generates database/nilaani_db.sql and frontend/src/data/defaults.json
- * from seed_data.php.   Run:  php backend/install/build.php
+ * Generates database/nilaani_db.sql from seed_data.php.   Run:  php backend/install/build.php
+ * The website has no bundled copy of this content: it always loads it from the database.
  */
 require __DIR__ . '/seed_data.php';
 
@@ -15,12 +15,11 @@ function q($v) {
 $sql = <<<SQL
 -- =========================================================
 --  Nilaani Engineers Pvt Ltd - website database
---  Import with MySQL Workbench: File > Run SQL Script...
---  (or)  mysql -u root -p < database/nilaani_db.sql
+--  Create/select the database first, then import this file into it:
+--    Hostinger / cPanel: phpMyAdmin > choose your database > Import
+--    Local MySQL:        mysql -u root -p nilaani_db < database/nilaani_db.sql
 -- =========================================================
 SET NAMES utf8mb4;
-CREATE DATABASE IF NOT EXISTS nilaani_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE nilaani_db;
 
 DROP TABLE IF EXISTS enquiries;
 DROP TABLE IF EXISTS section_items;
@@ -90,29 +89,21 @@ $sql .= "INSERT INTO settings (skey, svalue) VALUES\n" . implode(",\n", $rows) .
 
 $cols = ['section', 'title', 'subtitle', 'description', 'icon', 'image', 'image_alt', 'link', 'sort_order'];
 $rows = [];
-$json_items = [];
 foreach ($items as $section => $list) {
     foreach ($list as $i => $r) {
         $row = ['section' => $section, 'sort_order' => $i + 1];
         foreach ($cols as $c) if (!isset($row[$c])) $row[$c] = $r[$c] ?? '';
-        $rows[] = '(' . implode(', ', array_map(fn($c) => $c === 'sort_order' ? (int)$row[$c] : q($row[$c]), $cols)) . ')';
-        $json_items[$section][] = ['id' => count($rows)] + array_intersect_key($row, array_flip(['title','subtitle','description','icon','image','image_alt','link']));
-    }
+        $rows[] = '(' . implode(', ', array_map(fn($c) => $c === 'sort_order' ? (int)$row[$c] : q($row[$c]), $cols)) . ')';    }
 }
 $sql .= "INSERT INTO section_items (" . implode(', ', $cols) . ") VALUES\n" . implode(",\n", $rows) . ";\n";
 
 file_put_contents("$root/database/nilaani_db.sql", $sql);
 
-// Public defaults for the frontend (no secrets!)
-$public = array_filter($settings, fn($k) => !preg_match('/^(smtp_|whatsapp_api|whatsapp_phone_id|whatsapp_notify|notify_emails|send_autoreply)/', $k), ARRAY_FILTER_USE_KEY);
-@mkdir("$root/frontend/src/data", 0777, true);
-file_put_contents("$root/frontend/src/data/defaults.json",
-    json_encode(['settings' => $public, 'items' => $json_items], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
-
 // Custom design icons -> frontend + admin
 $icons = require dirname(__DIR__) . '/includes/custom_icons.php';
+@mkdir("$root/frontend/src/data", 0777, true);
 file_put_contents("$root/frontend/src/data/customIcons.json", json_encode($icons, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 @mkdir("$root/backend/admin/assets", 0777, true);
 file_put_contents("$root/backend/admin/assets/custom-icons.js", 'window.NEPL_ICONS = ' . json_encode($icons, JSON_UNESCAPED_SLASHES) . ";\n");
 
-echo "Wrote database/nilaani_db.sql, frontend/src/data/*.json and admin/assets/custom-icons.js\n";
+echo "Wrote database/nilaani_db.sql, frontend/src/data/customIcons.json and admin/assets/custom-icons.js\n";

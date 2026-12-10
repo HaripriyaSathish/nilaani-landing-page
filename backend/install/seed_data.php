@@ -1,9 +1,7 @@
 <?php
 /**
  * Single source of default content.
- * `php backend/install/build.php` turns this into:
- *   - database/nilaani_db.sql          (import in MySQL Workbench)
- *   - frontend/src/data/defaults.json  (fallback if the API is unreachable)
+ * `php backend/install/build.php` turns this into database/nilaani_db.sql.
  */
 
 $settings = [

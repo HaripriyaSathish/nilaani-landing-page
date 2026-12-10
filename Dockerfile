@@ -33,6 +33,7 @@ WORKDIR /var/www/html
 # Website build (index.html, assets, robots.txt, sitemap.xml, .htaccess)
 COPY --from=web /app/dist/ ./
 # PHP backend (images are NOT copied: they live in Neon)
+COPY backend/index.php ./index.php
 COPY backend/api ./api
 COPY backend/admin ./admin
 COPY backend/includes ./includes

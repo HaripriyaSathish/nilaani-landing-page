@@ -1,0 +1,73 @@
+<!--
+  SEO tags added to the page by includes/page.php. Values come from the admin panel:
+    {{name}}  = text, HTML-escaped        [[name]] = JSON value (inside the ld+json block)
+  Admin > SEO Settings: seo_title, seo_description, seo_keywords, seo_canonical, seo_og_image
+  Admin > Contact & Form: phones, emails, address.  Admin > Footer: offices, region.  Admin > Services: services.
+-->
+  <meta name="keywords" content="{{seo_keywords}}" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="{{canonical}}" />
+  <meta name="geo.region" content="IN-TN" />
+  <meta name="geo.placename" content="{{locality}}" />
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{site_name}}" />
+  <meta property="og:title" content="{{seo_title}}" />
+  <meta property="og:description" content="{{seo_description}}" />
+  <meta property="og:url" content="{{canonical}}" />
+  <meta property="og:image" content="{{og_image}}" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="apple-touch-icon" href="/media/logo.png" />
+  <link rel="preload" as="image" href="{{hero_image}}" fetchpriority="high" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["Organization", "ElectricalContractor"],
+        "@id": [[org_id]],
+        "name": [[site_name]],
+        "alternateName": "NEPL",
+        "url": [[canonical]],
+        "logo": [[logo]],
+        "image": [[og_image]],
+        "description": [[seo_description]],
+        "foundingDate": "2017",
+        "telephone": [[phone]],
+        "email": [[email]],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": [[street]],
+          "addressLocality": [[locality]],
+          "postalCode": [[postal_code]],
+          "addressRegion": [[region]],
+          "addressCountry": "IN"
+        },
+        "areaServed": [[area_served]],
+        "contactPoint": [{
+          "@type": "ContactPoint",
+          "telephone": [[phone2]],
+          "contactType": "customer service",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Tamil"]
+        }],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Electrical & Solar EPC Services",
+          "itemListElement": [[services]]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": [[website_id]],
+        "url": [[canonical]],
+        "name": [[site_name]],
+        "publisher": { "@id": [[org_id]] },
+        "inLanguage": "en-IN"
+      }
+    ]
+  }
+  </script>
