@@ -115,7 +115,10 @@ if (smtp_configured()) {
     $to = array_values(array_filter(array_map('trim', explode(',', setting('notify_emails'))), fn($a) => filter_var($a, FILTER_VALIDATE_EMAIL)));
     try {
         if ($to) {
-            make_mailer()->send($from, $fromName, $to, 'New enquiry from ' . $e['name'] . ($e['service'] ? ' - ' . $e['service'] : ''), $adminHtml, $e['email']);
+            $subject = trim(strtr(setting('enquiry_subject') ?: 'New Business Enquiry - {name} (NEPL-{id})', [
+                '{name}' => $e['name'], '{service}' => $e['service'], '{id}' => (string)$id,
+            ]));
+            make_mailer()->send($from, $fromName, $to, $subject, $adminHtml, $e['email']);
             $emailSent = true;
         }
     } catch (Throwable $ex) { error_log('enquiry admin mail: ' . $ex->getMessage()); }

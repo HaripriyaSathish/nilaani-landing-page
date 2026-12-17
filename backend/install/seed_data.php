@@ -15,8 +15,8 @@ $settings = [
   // ---------- Hero ----------
   'hero_line1'       => 'Electrical Contractor &',
   'hero_highlight'   => 'Solar',
-  'hero_line2'       => 'EPC Company in Chennai',
-  'hero_subtext'     => 'Turnkey substation engineering, HT/LT electrical works, rooftop solar and solar power plant EPC for industries and businesses across Tamil Nadu.',
+  'hero_line2'       => 'Powering Progress. Engineering Excellence.',
+  'hero_subtext'     => "Electrical Engineering| Solar EPC| Power Infrastructure.                                  \nTurnkey substation engineering, HT/LT electrical works, rooftop solar and solar power plant EPC for industries and businesses across Tamil Nadu.",
   'hero_btn1'        => 'Request Consultation',
   'hero_btn2'        => 'Our Services',
   'hero_image'       => '/media/hero.webp',
@@ -26,7 +26,7 @@ $settings = [
   'about_enabled'    => '1',
   'about_eyebrow'    => 'ABOUT US',
   'about_heading'    => 'Electrical Engineering Company, Built on Excellence Since 2017',
-  'about_p1'         => 'Nilaani Engineers Private Limited (NEPL) has evolved from the combined experience and expertise of **Nilani Power System** and **ABLUE ELES Power System**, established in 2017. Building on our foundation as a proprietorship business, we have taken the next step in our growth journey by transitioning into a Private Limited Company.',
+  'about_p1'         => 'Nilaani Engineers Private Limited (NEPL) has evolved from the combined experience and expertise of **Nilani Power System** and **ABLUE EELS Power System**, established in 2017. Building on our foundation as a proprietorship business, we have taken the next step in our growth journey by transitioning into a Private Limited Company.',
   'about_p2'         => 'We are an electrical engineering company and contractor providing electrical services across solar power, industrial electrical infrastructure and building services. From supply and installation to testing, commissioning and annual maintenance, NEPL handles the complete project lifecycle for substations, HT/LT panels, rooftop solar installations and solar power plants.',
   'about_gstin'      => 'GSTIN: 33AABCN1234F1Z5',
   'about_image'      => '/media/about-substation.webp',
@@ -148,6 +148,8 @@ $settings = [
   'call_float'           => '1',
   'whatsapp_float'       => '1',
   'whatsapp_redirect'    => '1',
+  'whatsapp_float_text'  => 'Hello Nilaani Engineers, I would like to discuss a project.',
+  'whatsapp_enquiry_title' => 'New Business Enquiry - NEPL',
   'whatsapp_api_enabled' => '0',
   'whatsapp_api_token'   => '',
   'whatsapp_phone_id'    => '',
@@ -163,6 +165,7 @@ $settings = [
   'smtp_from_name'   => 'NEPL Website',
   'notify_emails'    => 'admin@nilaaniengineers.com',
   'send_autoreply'   => '1',
+  'enquiry_subject'  => 'New Business Enquiry - {name} (NEPL-{id})',
 ];
 
 /** Repeating content. section => list of rows */
@@ -171,7 +174,7 @@ $items = [
     ['title' => '50+ MW',   'subtitle' => 'Solar Projects',       'icon' => 'NeplBolt'],
     ['title' => '230 kV',   'subtitle' => 'Substation Works',     'icon' => 'NeplStack'],
     ['title' => '11+ Years','subtitle' => 'of Experience',        'icon' => 'NeplGear'],
-    ['title' => '345 kV',   'subtitle' => 'Industrial Projects',  'icon' => 'NeplBuilding'],
+    ['title' => '400 kV',   'subtitle' => 'Industrial Projects',  'icon' => 'NeplBuilding'],
   ],
   'about_cards' => [
     ['title' => 'Quality & Safety First', 'description' => "Grade 'A' CEIG licensed and ISO 9001:2015 certified electrical works.", 'icon' => 'NeplShield'],

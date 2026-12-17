@@ -84,7 +84,7 @@ export function FloatingActions() {
   }, []);
   const wa = waNumber(s('whatsapp_number'));
   const call = s('call_number') || s('contact_phone');
-  const waText = encodeURIComponent('Hello Nilaani Engineers, I would like to discuss a project.');
+  const waText = encodeURIComponent(s('whatsapp_float_text') || 'Hello Nilaani Engineers, I would like to discuss a project.');
   return (
     <div className="floating">
       <AnimatePresence>

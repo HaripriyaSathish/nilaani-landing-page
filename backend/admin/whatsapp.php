@@ -14,6 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $call = trim($_POST['call_number'] ?? '');
     save_setting('call_number', $call === '' ? '' : '+' . wa_clean_number($call));
+    foreach (['whatsapp_float_text', 'whatsapp_enquiry_title'] as $k) save_setting($k, trim($_POST[$k] ?? ''));
     save_setting('whatsapp_phone_id', trim($_POST['whatsapp_phone_id'] ?? ''));
     if (($_POST['whatsapp_api_token'] ?? '') !== '') save_setting('whatsapp_api_token', trim($_POST['whatsapp_api_token']));
     foreach (['whatsapp_float', 'call_float', 'whatsapp_redirect', 'whatsapp_api_enabled'] as $k) save_setting($k, isset($_POST[$k]) ? '1' : '0');
@@ -43,6 +44,8 @@ $sw = fn($k, $title, $sub) => '<label class="field full toggle-row"><span class=
   <div class="grid-fields">
     <div class="field"><label>WhatsApp number (with country code)</label><input class="input" name="whatsapp_number" value="<?= e($s['whatsapp_number'] ?? '') ?>" placeholder="919025574617"><small class="help">Must be a number that has a WhatsApp account. Country code first, e.g. 919025574617 (91 is added automatically for 10-digit Indian numbers).</small></div>
     <div class="field"><label>Call number</label><input class="input" name="call_number" value="<?= e($s['call_number'] ?? '') ?>" placeholder="+918438887771"></div>
+    <div class="field full"><label>WhatsApp button pre-filled message</label><input class="input" name="whatsapp_float_text" value="<?= e(($s['whatsapp_float_text'] ?? '') ?: 'Hello Nilaani Engineers, I would like to discuss a project.') ?>"><small class="help">The message already typed in WhatsApp when a visitor taps the green WhatsApp button.</small></div>
+    <div class="field full"><label>Enquiry WhatsApp message title</label><input class="input" name="whatsapp_enquiry_title" value="<?= e(($s['whatsapp_enquiry_title'] ?? '') ?: 'New Business Enquiry - NEPL') ?>"><small class="help">First line of the WhatsApp message sent after an enquiry form is submitted (followed by the customer's name, phone, email, service and message).</small></div>
     <?= $sw('whatsapp_float', 'Show floating WhatsApp button', 'Green button on the right side of the website.') ?>
     <?= $sw('call_float', 'Show floating Call button', 'Tap-to-call button on the right side of the website.') ?>
     <?= $sw('whatsapp_redirect', 'Open WhatsApp after an enquiry is submitted', 'The customer is offered a pre-filled WhatsApp message with their enquiry details, sent to your number.') ?>

@@ -6,7 +6,7 @@ require_login();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
-    foreach (['smtp_host', 'smtp_port', 'smtp_secure', 'smtp_user', 'smtp_from_email', 'smtp_from_name', 'notify_emails'] as $k) {
+    foreach (['smtp_host', 'smtp_port', 'smtp_secure', 'smtp_user', 'smtp_from_email', 'smtp_from_name', 'notify_emails', 'enquiry_subject'] as $k) {
         save_setting($k, trim($_POST[$k] ?? ''));
     }
     if (($_POST['smtp_pass'] ?? '') !== '') save_setting('smtp_pass', $_POST['smtp_pass']); // keep old password if left blank
@@ -51,6 +51,7 @@ $s = settings();
     <div class="field"><label>From email</label><input class="input" name="smtp_from_email" value="<?= e($s['smtp_from_email'] ?? '') ?>"></div>
     <div class="field"><label>From name</label><input class="input" name="smtp_from_name" value="<?= e($s['smtp_from_name'] ?? '') ?>"></div>
     <div class="field full"><label>Send enquiry notifications to</label><input class="input" name="notify_emails" value="<?= e($s['notify_emails'] ?? '') ?>"><small class="help">Separate multiple emails with commas.</small></div>
+    <div class="field full"><label>Enquiry email subject</label><input class="input" name="enquiry_subject" value="<?= e(($s['enquiry_subject'] ?? '') ?: 'New Business Enquiry - {name} (NEPL-{id})') ?>"><small class="help">Use <b>{name}</b>, <b>{service}</b> and <b>{id}</b> to insert the customer's name, the service they chose and the enquiry number.</small></div>
     <label class="field full toggle-row"><span class="switch"><input type="checkbox" name="send_autoreply" <?= ($s['send_autoreply'] ?? '') === '1' ? 'checked' : '' ?>><i></i></span><span><strong>Send a thank-you auto reply to the customer</strong><small>The customer receives a branded confirmation email.</small></span></label>
   </div>
   <div class="test-box">

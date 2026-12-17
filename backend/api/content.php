@@ -4,7 +4,7 @@ require_once __DIR__ . '/../includes/api.php';
 api_headers();
 
 try {
-    $private = '/^(smtp_|whatsapp_api|whatsapp_phone_id|whatsapp_notify|notify_emails|send_autoreply)/';
+    $private = '/^(smtp_|whatsapp_api|whatsapp_phone_id|whatsapp_notify|notify_emails|send_autoreply|enquiry_subject|whatsapp_enquiry_title)/';
     $settings = [];
     foreach (settings() as $k => $v) if (!preg_match($private, $k)) $settings[$k] = $v;
 

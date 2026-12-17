@@ -26,7 +26,7 @@ function wa_link(string $number, string $text): string {
 
 function enquiry_whatsapp_text(array $e): string {
     $lines = [
-        '*New Website Enquiry - NEPL*',
+        '*' . (setting('whatsapp_enquiry_title') ?: 'New Business Enquiry - NEPL') . '*',
         'Name: ' . $e['name'],
         'Phone: ' . $e['phone'],
         'Email: ' . $e['email'],

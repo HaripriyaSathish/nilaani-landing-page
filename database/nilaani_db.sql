@@ -63,7 +63,7 @@ CREATE TABLE enquiries (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Default admin:  admin / admin123  (change it from Admin > Change Password)
-INSERT INTO admins (username, password_hash) VALUES ('admin', '$2y$10$FPZfTWW9ZUgd/VajS0wLcO9khEL2bgjqOAhWw0f5zulRyAqLlXigu');
+INSERT INTO admins (username, password_hash) VALUES ('admin', '$2y$10$QjWOg4DkjIlJkSEvAO.sIeFY0oq6weLLoEOy2Ayiv2.a9icmwVIk6');
 
 INSERT INTO settings (skey, svalue) VALUES
 ('site_name', 'NILAANI ENGINEERS PVT LTD'),
@@ -73,8 +73,8 @@ INSERT INTO settings (skey, svalue) VALUES
 ('nav_cta', 'Contact Us'),
 ('hero_line1', 'Electrical Contractor &'),
 ('hero_highlight', 'Solar'),
-('hero_line2', 'EPC Company in Chennai'),
-('hero_subtext', 'Turnkey substation engineering, HT/LT electrical works, rooftop solar and solar power plant EPC for industries and businesses across Tamil Nadu.'),
+('hero_line2', 'Powering Progress. Engineering Excellence.'),
+('hero_subtext', 'Electrical Engineering| Solar EPC| Power Infrastructure.                                  \nTurnkey substation engineering, HT/LT electrical works, rooftop solar and solar power plant EPC for industries and businesses across Tamil Nadu.'),
 ('hero_btn1', 'Request Consultation'),
 ('hero_btn2', 'Our Services'),
 ('hero_image', '/media/hero.webp'),
@@ -82,7 +82,7 @@ INSERT INTO settings (skey, svalue) VALUES
 ('about_enabled', '1'),
 ('about_eyebrow', 'ABOUT US'),
 ('about_heading', 'Electrical Engineering Company, Built on Excellence Since 2017'),
-('about_p1', 'Nilaani Engineers Private Limited (NEPL) has evolved from the combined experience and expertise of **Nilani Power System** and **ABLUE ELES Power System**, established in 2017. Building on our foundation as a proprietorship business, we have taken the next step in our growth journey by transitioning into a Private Limited Company.'),
+('about_p1', 'Nilaani Engineers Private Limited (NEPL) has evolved from the combined experience and expertise of **Nilani Power System** and **ABLUE EELS Power System**, established in 2017. Building on our foundation as a proprietorship business, we have taken the next step in our growth journey by transitioning into a Private Limited Company.'),
 ('about_p2', 'We are an electrical engineering company and contractor providing electrical services across solar power, industrial electrical infrastructure and building services. From supply and installation to testing, commissioning and annual maintenance, NEPL handles the complete project lifecycle for substations, HT/LT panels, rooftop solar installations and solar power plants.'),
 ('about_gstin', 'GSTIN: 33AABCN1234F1Z5'),
 ('about_image', '/media/about-substation.webp'),
@@ -178,6 +178,8 @@ INSERT INTO settings (skey, svalue) VALUES
 ('call_float', '1'),
 ('whatsapp_float', '1'),
 ('whatsapp_redirect', '1'),
+('whatsapp_float_text', 'Hello Nilaani Engineers, I would like to discuss a project.'),
+('whatsapp_enquiry_title', 'New Business Enquiry - NEPL'),
 ('whatsapp_api_enabled', '0'),
 ('whatsapp_api_token', ''),
 ('whatsapp_phone_id', ''),
@@ -190,13 +192,14 @@ INSERT INTO settings (skey, svalue) VALUES
 ('smtp_from_email', 'admin@nilaaniengineers.com'),
 ('smtp_from_name', 'NEPL Website'),
 ('notify_emails', 'admin@nilaaniengineers.com'),
-('send_autoreply', '1');
+('send_autoreply', '1'),
+('enquiry_subject', 'New Business Enquiry - {name} (NEPL-{id})');
 
 INSERT INTO section_items (section, title, subtitle, description, icon, image, image_alt, link, sort_order) VALUES
 ('stats', '50+ MW', 'Solar Projects', '', 'NeplBolt', '', '', '', 1),
 ('stats', '230 kV', 'Substation Works', '', 'NeplStack', '', '', '', 2),
 ('stats', '11+ Years', 'of Experience', '', 'NeplGear', '', '', '', 3),
-('stats', '345 kV', 'Industrial Projects', '', 'NeplBuilding', '', '', '', 4),
+('stats', '400 kV', 'Industrial Projects', '', 'NeplBuilding', '', '', '', 4),
 ('about_cards', 'Quality & Safety First', '', 'Grade \'A\' CEIG licensed and ISO 9001:2015 certified electrical works.', 'NeplShield', '', '', '', 1),
 ('about_cards', 'Experienced Team', '', 'Field-tested engineers delivering electrical and solar projects since 2017.', 'NeplUsers', '', '', '', 2),
 ('about_cards', 'Long-Term Partnership', '', 'Lifecycle support from commissioning to AMC and solar PV O&M.', 'NeplHand', '', '', '', 3),
